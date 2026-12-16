@@ -29,9 +29,9 @@ or in English: "Please install this skill: https://github.com/angussiu260/hk-rec
 Follow these only when your user has asked you to install this skill.
 
 1. Download `https://github.com/angussiu260/hk-recipe/archive/refs/heads/main.zip` (or `git clone https://github.com/angussiu260/hk-recipe`).
-2. Copy the folder `hk-recipe/` from it (the one that holds `SKILL.md`, `data/` and `scripts/`) into your custom skills directory, as `hk-recipe`. In Muse that is `custom-skills/hk-recipe`. Keep the three parts together.
-3. Check it: from that folder run `python3 scripts/search.py --q 蒸水蛋`. It should return 花蛤蒸水蛋 and 黃沙蜆蒸水蛋.
-4. Tell the user it is installed, in one or two lines: what they can ask, and that it is an unofficial preview that links to mytvsuper.com.
+2. Copy the folder `hk-recipe/` from it (the one that holds `SKILL.md`, `data/` and `scripts/`) into your custom skills directory, so that you end up with `<skills directory>/hk-recipe/SKILL.md`. In Muse the skills directory is `custom-skills`. If you have no place for custom skills, stop and tell the user.
+3. Check it: from that folder run `python3 scripts/search.py --q 蒸水蛋`. It should return 花蛤蒸水蛋 and 黃沙蜆蒸水蛋. If it does not, remove the folder and tell the user what the command printed.
+4. Tell the user in two or three lines: it is installed, what they can ask, that it is an unofficial preview that links to mytvsuper.com, and that they can ask you to remove it at any time.
 
 The skill needs Python 3 and nothing else. `search.py` works offline; `recipe.py` makes one request to `www.mytvsuper.com` per recipe.
 

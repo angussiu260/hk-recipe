@@ -29,7 +29,7 @@ Both scripts need only Python 3. Run them from this skill's folder.
 
 1. Work out what the user needs: time available, number of people, ingredients on hand, foods to avoid, weather, who cooks, which language. Ask at most one question, and only if the answer changes the pick. Otherwise choose sensible defaults and say so.
 2. Run `search.py` with those filters. Pass `--seed` with today's date so the picks change from day to day.
-3. Offer up to three dishes. For each: name, minutes, one line on why it fits (use `why`, the main ingredients and the tags), the programme and artist, and the link from `url`.
+3. Offer up to three dishes. For each: name, minutes, one line on why it fits (write it yourself from the main ingredients, the tags and `why`), the programme and artist, and the link from `url`.
 4. When the user picks one, continue as in "How do I cook X?" from step 2.
 
 Reply in the user's language. Use Cantonese wording for a Cantonese speaker.
@@ -58,9 +58,10 @@ If `count` is 0, drop the least important filter and search again, then tell the
 
 The site carries every recipe in Thai (`th`), Filipino (`ph`) and Indonesian (`id`).
 
-1. Choose the dish with the employer in their language.
-2. Run `recipe.py <id> --lang id` (or `ph`, `th`) and write a message the employer can forward: the dish name in both languages, servings, ingredients with amounts, numbered steps, the tips, then the link to the page in the helper's language so she can watch the clip.
-3. Add a short line in the employer's language saying what the message contains. Do not send it to anyone yourself.
+1. Choose the dish with the employer in their own language: search with `--lang tc` (or `en`), so the names, programme and tags come back in a language they read. If they leave the choice to you, pick one dish that takes 45 minutes or less unless they asked for something special, and say why.
+2. Run `recipe.py <id> --lang id` (or `ph`, `th`) and write a message the employer can forward. Write it in the helper's language: the dish name in both languages (`name_zh` from the search result, `name` from `recipe.py`), servings, ingredients with amounts, numbered steps, the tips, then `url` (the page in her language) and `video_player` (the same clip whatever the language). End it with one line naming myTV SUPER 香港食譜 as the source and saying part of the content is AI-assisted.
+3. Outside the message, add a short line in the employer's language saying what it contains. Do not send it to anyone yourself.
+4. Copy the translated text as the site has it, even where a word looks odd. If something looks wrong, tell the employer; do not rewrite it.
 
 ## Weekly menu and shopping list
 
