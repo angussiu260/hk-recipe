@@ -1,0 +1,896 @@
+[
+{
+"id": "audience_quick_meal_user",
+"group": "audience",
+"zh": "快手煮食人士",
+"en": "Quick-meal users"
+},
+{
+"id": "audience_beginner_cook",
+"group": "audience",
+"zh": "新手入廚人士",
+"en": "Beginner cooks"
+},
+{
+"id": "audience_home_cooking_fan",
+"group": "audience",
+"zh": "家常口味人士",
+"en": "Home-cooking fans"
+},
+{
+"id": "audience_lunchbox_friendly",
+"group": "audience",
+"zh": "便當 / 帶飯適合",
+"en": "Lunchbox / packed meal friendly"
+},
+{
+"id": "audience_bold_flavor_lover",
+"group": "audience",
+"zh": "重口味愛好者",
+"en": "Bold flavor lovers"
+},
+{
+"id": "audience_light_eating_user",
+"group": "audience",
+"zh": "清淡飲食人士",
+"en": "Light-eating users"
+},
+{
+"id": "audience_chinese_home_style_lover",
+"group": "audience",
+"zh": "中式家常菜愛好者",
+"en": "Chinese home-style food lovers"
+},
+{
+"id": "audience_kid_friendly",
+"group": "audience",
+"zh": "兒童友善",
+"en": "Kid-friendly"
+},
+{
+"id": "audience_korean_food_lover",
+"group": "audience",
+"zh": "韓國菜愛好者",
+"en": "Korean food lovers"
+},
+{
+"id": "audience_late_night_snack_lover",
+"group": "audience",
+"zh": "宵夜適合",
+"en": "Late-night snack lovers"
+},
+{
+"id": "audience_meat_lover",
+"group": "audience",
+"zh": "食肉人士",
+"en": "Meat lovers"
+},
+{
+"id": "audience_senior_friendly",
+"group": "audience",
+"zh": "長者友善",
+"en": "Senior-friendly"
+},
+{
+"id": "audience_side_dish_lover",
+"group": "audience",
+"zh": "下飯菜愛好者",
+"en": "Side-dish lovers"
+},
+{
+"id": "audience_beef_lover",
+"group": "audience",
+"zh": "牛肉愛好者",
+"en": "Beef lovers"
+},
+{
+"id": "audience_chicken_lover",
+"group": "audience",
+"zh": "雞肉愛好者",
+"en": "Chicken lovers"
+},
+{
+"id": "audience_cold_food_lover",
+"group": "audience",
+"zh": "冷食愛好者",
+"en": "Cold-food lovers"
+},
+{
+"id": "audience_fish_lover",
+"group": "audience",
+"zh": "魚類愛好者",
+"en": "Fish lovers"
+},
+{
+"id": "audience_hot_food_lover",
+"group": "audience",
+"zh": "熱食愛好者",
+"en": "Hot-food lovers"
+},
+{
+"id": "audience_japanese_food_lover",
+"group": "audience",
+"zh": "日式料理愛好者",
+"en": "Japanese food lovers"
+},
+{
+"id": "audience_pork_lover",
+"group": "audience",
+"zh": "豬肉愛好者",
+"en": "Pork lovers"
+},
+{
+"id": "audience_seafood_lover",
+"group": "audience",
+"zh": "海鮮愛好者",
+"en": "Seafood lovers"
+},
+{
+"id": "audience_western_food_lover",
+"group": "audience",
+"zh": "西式料理愛好者",
+"en": "Western food lovers"
+},
+{
+"id": "audience_dinner_party_host",
+"group": "audience",
+"zh": "宴客人士",
+"en": "Dinner-party hosts"
+},
+{
+"id": "audience_fitness_user",
+"group": "audience",
+"zh": "健身人士",
+"en": "Fitness-oriented users"
+},
+{
+"id": "method_stir_fry",
+"group": "cooking_method",
+"zh": "炒",
+"en": "Stir-fry"
+},
+{
+"id": "method_braise",
+"group": "cooking_method",
+"zh": "炆 / 燜",
+"en": "Braise"
+},
+{
+"id": "method_pan_fry",
+"group": "cooking_method",
+"zh": "煎",
+"en": "Pan-fry"
+},
+{
+"id": "method_steam",
+"group": "cooking_method",
+"zh": "蒸",
+"en": "Steam"
+},
+{
+"id": "method_boil",
+"group": "cooking_method",
+"zh": "煮 / 汆",
+"en": "Boil"
+},
+{
+"id": "method_roast",
+"group": "cooking_method",
+"zh": "焗 / 烤",
+"en": "Roast / bake"
+},
+{
+"id": "method_simmer",
+"group": "cooking_method",
+"zh": "慢火煮",
+"en": "Simmer"
+},
+{
+"id": "method_deep_fry",
+"group": "cooking_method",
+"zh": "炸",
+"en": "Deep-fry"
+},
+{
+"id": "method_slow_cook",
+"group": "cooking_method",
+"zh": "慢煮",
+"en": "Slow cook"
+},
+{
+"id": "method_no_cook",
+"group": "cooking_method",
+"zh": "免煮",
+"en": "No-cook"
+},
+{
+"id": "cuisine_chinese",
+"group": "cuisine",
+"zh": "中式",
+"en": "Chinese"
+},
+{
+"id": "cuisine_cantonese",
+"group": "cuisine",
+"zh": "粵菜",
+"en": "Cantonese"
+},
+{
+"id": "cuisine_hong_kong_style",
+"group": "cuisine",
+"zh": "港式",
+"en": "Hong Kong-style"
+},
+{
+"id": "cuisine_japanese",
+"group": "cuisine",
+"zh": "日式",
+"en": "Japanese"
+},
+{
+"id": "cuisine_korean",
+"group": "cuisine",
+"zh": "韓式",
+"en": "Korean"
+},
+{
+"id": "cuisine_sichuan",
+"group": "cuisine",
+"zh": "川菜",
+"en": "Sichuan"
+},
+{
+"id": "cuisine_taiwanese",
+"group": "cuisine",
+"zh": "台灣菜",
+"en": "Taiwanese"
+},
+{
+"id": "cuisine_shanghainese",
+"group": "cuisine",
+"zh": "上海菜",
+"en": "Shanghainese"
+},
+{
+"id": "cuisine_thai",
+"group": "cuisine",
+"zh": "泰式",
+"en": "Thai"
+},
+{
+"id": "cuisine_western",
+"group": "cuisine",
+"zh": "西式",
+"en": "Western"
+},
+{
+"id": "cuisine_hunan",
+"group": "cuisine",
+"zh": "湘菜",
+"en": "Hunan"
+},
+{
+"id": "cuisine_vietnamese",
+"group": "cuisine",
+"zh": "越南菜",
+"en": "Vietnamese"
+},
+{
+"id": "cuisine_beijing",
+"group": "cuisine",
+"zh": "北京菜",
+"en": "Beijing-style"
+},
+{
+"id": "cuisine_indian",
+"group": "cuisine",
+"zh": "印度菜",
+"en": "Indian"
+},
+{
+"id": "cuisine_italian",
+"group": "cuisine",
+"zh": "意式",
+"en": "Italian"
+},
+{
+"id": "cuisine_french",
+"group": "cuisine",
+"zh": "法式",
+"en": "French"
+},
+{
+"id": "cuisine_malaysian",
+"group": "cuisine",
+"zh": "馬來西亞菜",
+"en": "Malaysian"
+},
+{
+"id": "cuisine_mediterranean",
+"group": "cuisine",
+"zh": "地中海菜",
+"en": "Mediterranean"
+},
+{
+"id": "cuisine_singaporean",
+"group": "cuisine",
+"zh": "新加坡菜",
+"en": "Singaporean"
+},
+{
+"id": "cuisine_american",
+"group": "cuisine",
+"zh": "美式",
+"en": "American"
+},
+{
+"id": "cuisine_middle_eastern",
+"group": "cuisine",
+"zh": "中東菜",
+"en": "Middle Eastern"
+},
+{
+"id": "cuisine_british",
+"group": "cuisine",
+"zh": "英式",
+"en": "British"
+},
+{
+"id": "cuisine_taiwanese_home_style",
+"group": "cuisine_detail",
+"zh": "台式家常菜",
+"en": "Taiwanese home-style"
+},
+{
+"id": "cuisine_taiwanese_braises",
+"group": "cuisine_detail",
+"zh": "台式滷味",
+"en": "Taiwanese braised dishes"
+},
+{
+"id": "cuisine_taiwanese_street_food",
+"group": "cuisine_detail",
+"zh": "台式小吃",
+"en": "Taiwanese street food"
+},
+{
+"id": "cuisine_taiwanese_bento",
+"group": "cuisine_detail",
+"zh": "台式便當",
+"en": "Taiwanese bento"
+},
+{
+"id": "cuisine_taiwanese_night_market",
+"group": "cuisine_detail",
+"zh": "台灣夜市風",
+"en": "Taiwanese night market-style"
+},
+{
+"id": "cuisine_taiwanese_rice_bowl",
+"group": "cuisine_detail",
+"zh": "台式飯類",
+"en": "Taiwanese rice bowls"
+},
+{
+"id": "cuisine_taiwanese_noodle",
+"group": "cuisine_detail",
+"zh": "台式麵食",
+"en": "Taiwanese noodles"
+},
+{
+"id": "cuisine_taiwanese_soup",
+"group": "cuisine_detail",
+"zh": "台式湯品",
+"en": "Taiwanese soup"
+},
+{
+"id": "cuisine_style_home_style",
+"group": "cuisine_style",
+"zh": "家常菜",
+"en": "Home-style"
+},
+{
+"id": "cuisine_style_street_food",
+"group": "cuisine_style",
+"zh": "街頭小吃",
+"en": "Street food"
+},
+{
+"id": "cuisine_style_bento_friendly",
+"group": "cuisine_style",
+"zh": "便當菜",
+"en": "Bento-friendly"
+},
+{
+"id": "cuisine_style_restaurant_style",
+"group": "cuisine_style",
+"zh": "餐廳風",
+"en": "Restaurant-style"
+},
+{
+"id": "cuisine_style_side_dish",
+"group": "cuisine_style",
+"zh": "下飯菜",
+"en": "Side dish"
+},
+{
+"id": "cuisine_style_festival_food",
+"group": "cuisine_style",
+"zh": "節慶菜",
+"en": "Festival food"
+},
+{
+"id": "cuisine_style_drinking_food",
+"group": "cuisine_style",
+"zh": "佐酒菜",
+"en": "Drinking food"
+},
+{
+"id": "cuisine_style_snack",
+"group": "cuisine_style",
+"zh": "小食",
+"en": "Snack"
+},
+{
+"id": "cuisine_style_comfort_food",
+"group": "cuisine_style",
+"zh": "comfort food",
+"en": "Comfort food"
+},
+{
+"id": "dish_type_dessert",
+"group": "dish_type",
+"zh": "甜品",
+"en": "dessert"
+},
+{
+"id": "dish_type_main_dish",
+"group": "dish_type",
+"zh": "主菜",
+"en": "Main dish"
+},
+{
+"id": "dish_type_rice",
+"group": "dish_type",
+"zh": "飯類",
+"en": "Rice"
+},
+{
+"id": "dish_type_soup",
+"group": "dish_type",
+"zh": "湯品",
+"en": "Soup"
+},
+{
+"id": "dish_type_noodle",
+"group": "dish_type",
+"zh": "麵食",
+"en": "Noodles"
+},
+{
+"id": "dish_type_one_pan",
+"group": "dish_type",
+"zh": "一鍋 / 一盤",
+"en": "One-pan / one-pot"
+},
+{
+"id": "dish_type_side_dish",
+"group": "dish_type",
+"zh": "配菜",
+"en": "Side dish"
+},
+{
+"id": "dish_type_stew",
+"group": "dish_type",
+"zh": "燉 / 煮",
+"en": "Stew"
+},
+{
+"id": "dish_type_snack",
+"group": "dish_type",
+"zh": "小食",
+"en": "Snack"
+},
+{
+"id": "dish_type_starter",
+"group": "dish_type",
+"zh": "前菜",
+"en": "Starter"
+},
+{
+"id": "dish_type_dessert",
+"group": "dish_type",
+"zh": "甜品",
+"en": "Dessert"
+},
+{
+"id": "occasion_cold_wave_day",
+"group": "occasion",
+"zh": "寒流日推薦",
+"en": "Cold-wave day recommendation"
+},
+{
+"id": "occasion_home_dinner",
+"group": "occasion",
+"zh": "家常晚餐",
+"en": "Home dinner"
+},
+{
+"id": "occasion_winter_warming_meal",
+"group": "occasion",
+"zh": "冬日暖胃餐",
+"en": "Winter warming meal"
+},
+{
+"id": "occasion_family_gathering",
+"group": "occasion",
+"zh": "家庭聚會",
+"en": "Family gathering"
+},
+{
+"id": "occasion_rainy_day_comfort_food",
+"group": "occasion",
+"zh": "雨天想食熱嘢",
+"en": "Rainy-day comfort food"
+},
+{
+"id": "occasion_weekday_quick_meal",
+"group": "occasion",
+"zh": "平日快手餐",
+"en": "Weekday quick meal"
+},
+{
+"id": "occasion_chinese_new_year",
+"group": "occasion",
+"zh": "新年 / 農曆新年",
+"en": "Chinese New Year"
+},
+{
+"id": "occasion_home_lunch",
+"group": "occasion",
+"zh": "家常午餐",
+"en": "Home lunch"
+},
+{
+"id": "occasion_summer_refreshing_meal",
+"group": "occasion",
+"zh": "夏日清爽餐",
+"en": "Summer refreshing meal"
+},
+{
+"id": "occasion_weekend_cooking",
+"group": "occasion",
+"zh": "週末煮食",
+"en": "Weekend cooking"
+},
+{
+"id": "occasion_bento",
+"group": "occasion",
+"zh": "便當",
+"en": "Bento"
+},
+{
+"id": "occasion_friends_gathering",
+"group": "occasion",
+"zh": "朋友聚會",
+"en": "Friends gathering"
+},
+{
+"id": "occasion_holiday_gathering",
+"group": "occasion",
+"zh": "節日聚餐",
+"en": "Holiday gathering"
+},
+{
+"id": "occasion_late_night_snack",
+"group": "occasion",
+"zh": "宵夜",
+"en": "Late-night snack"
+},
+{
+"id": "occasion_mid_autumn_festival",
+"group": "occasion",
+"zh": "中秋",
+"en": "Mid-Autumn Festival"
+},
+{
+"id": "occasion_packed_lunch",
+"group": "occasion",
+"zh": "帶飯",
+"en": "Packed lunch"
+},
+{
+"id": "occasion_christmas",
+"group": "occasion",
+"zh": "聖誕",
+"en": "Christmas"
+},
+{
+"id": "occasion_birthday_meal",
+"group": "occasion",
+"zh": "生日飯",
+"en": "Birthday meal"
+},
+{
+"id": "occasion_entertaining_guests",
+"group": "occasion",
+"zh": "宴客",
+"en": "Entertaining guests"
+},
+{
+"id": "occasion_slow_weekend_cooking",
+"group": "occasion",
+"zh": "假日慢煮",
+"en": "Slow weekend cooking"
+},
+{
+"id": "occasion_breakfast",
+"group": "occasion",
+"zh": "早餐",
+"en": "Breakfast"
+},
+{
+"id": "occasion_dinner",
+"group": "occasion",
+"zh": "晚餐",
+"en": "Dinner"
+},
+{
+"id": "occasion_drinking_snack",
+"group": "occasion",
+"zh": "下酒菜",
+"en": "Drinking snack"
+},
+{
+"id": "occasion_hotpot_side_dish",
+"group": "occasion",
+"zh": "打邊爐前菜",
+"en": "Hot pot side dish"
+},
+{
+"id": "occasion_lunch",
+"group": "occasion",
+"zh": "午餐",
+"en": "Lunch"
+},
+{
+"id": "occasion_picnic",
+"group": "occasion",
+"zh": "野餐",
+"en": "Picnic"
+},
+{
+"id": "occasion_valentines_day",
+"group": "occasion",
+"zh": "情人節",
+"en": "Valentine’s Day"
+},
+{
+"id": "occasion_outdoor_gathering",
+"group": "occasion",
+"zh": "戶外聚餐",
+"en": "Outdoor gathering"
+},
+{
+"id": "restriction_vegan",
+"group": "restriction",
+"zh": "全素者",
+"en": "Vegans"
+},
+{
+"id": "restriction_vegetarian",
+"group": "restriction",
+"zh": "素食者",
+"en": "Vegetarians"
+},
+{
+"id": "restriction_dairy_allergy",
+"group": "restriction",
+"zh": "對奶類過敏人士",
+"en": "Dairy-allergic users"
+},
+{
+"id": "restriction_egg_allergy",
+"group": "restriction",
+"zh": "對蛋過敏人士",
+"en": "Egg-allergic users"
+},
+{
+"id": "restriction_gluten_sensitive",
+"group": "restriction",
+"zh": "對麩質敏感人士",
+"en": "Gluten-sensitive users"
+},
+{
+"id": "restriction_no_beef",
+"group": "restriction",
+"zh": "不吃牛人士",
+"en": "People who do not eat beef"
+},
+{
+"id": "restriction_no_chicken",
+"group": "restriction",
+"zh": "不吃雞人士",
+"en": "People who do not eat chicken"
+},
+{
+"id": "restriction_no_pork",
+"group": "restriction",
+"zh": "不吃豬人士",
+"en": "People who do not eat pork"
+},
+{
+"id": "restriction_no_seafood",
+"group": "restriction",
+"zh": "不吃海鮮人士",
+"en": "People who do not eat seafood"
+},
+{
+"id": "restriction_spice_sensitive",
+"group": "restriction",
+"zh": "辛辣敏感人士",
+"en": "Spice-sensitive users"
+},
+{
+"id": "restriction_low_fat",
+"group": "restriction",
+"zh": "低脂飲食人士",
+"en": "Low-fat diet users"
+},
+{
+"id": "restriction_low_sodium",
+"group": "restriction",
+"zh": "低鹽飲食人士",
+"en": "Low-sodium diet users"
+},
+{
+"id": "restriction_low_sugar",
+"group": "restriction",
+"zh": "低糖飲食人士",
+"en": "Low-sugar diet users"
+},
+{
+"id": "restriction_sensitive_stomach",
+"group": "restriction",
+"zh": "腸胃較弱人士",
+"en": "People with sensitive stomachs"
+},
+{
+"id": "restriction_light_eating",
+"group": "restriction",
+"zh": "清淡飲食人士",
+"en": "Light-eating users"
+},
+{
+"id": "restriction_avoid_cold_food",
+"group": "restriction",
+"zh": "生冷飲食避免者",
+"en": "People who avoid cold foods"
+},
+{
+"id": "restriction_not_for_children",
+"group": "restriction",
+"zh": "小朋友不宜",
+"en": "Not suitable for children"
+},
+{
+"id": "season_all_seasons",
+"group": "season",
+"zh": "四季皆宜",
+"en": "All seasons"
+},
+{
+"id": "season_cold_weather",
+"group": "season",
+"zh": "寒冷天氣",
+"en": "Cold weather"
+},
+{
+"id": "season_winter",
+"group": "season",
+"zh": "冬季",
+"en": "Winter"
+},
+{
+"id": "season_autumn_winter",
+"group": "season",
+"zh": "秋冬",
+"en": "Autumn and winter"
+},
+{
+"id": "season_winter_season",
+"group": "season",
+"zh": "冬日",
+"en": "Winter season"
+},
+{
+"id": "season_hot_summer",
+"group": "season",
+"zh": "炎夏",
+"en": "Hot summer"
+},
+{
+"id": "season_humid_weather",
+"group": "season",
+"zh": "潮濕天氣",
+"en": "Humid weather"
+},
+{
+"id": "season_autumn",
+"group": "season",
+"zh": "秋季",
+"en": "Autumn"
+},
+{
+"id": "season_festive_season",
+"group": "season",
+"zh": "節慶時節",
+"en": "Festive season"
+},
+{
+"id": "season_spring",
+"group": "season",
+"zh": "春季",
+"en": "Spring"
+},
+{
+"id": "season_spring_summer",
+"group": "season",
+"zh": "春夏",
+"en": "Spring and summer"
+},
+{
+"id": "season_summer",
+"group": "season",
+"zh": "夏季",
+"en": "Summer"
+},
+{
+"id": "temperature_hot_food",
+"group": "temperature",
+"zh": "熱食",
+"en": "Hot food"
+},
+{
+"id": "temperature_warm_food",
+"group": "temperature",
+"zh": "暖食",
+"en": "Warm food"
+},
+{
+"id": "temperature_cold_food",
+"group": "temperature",
+"zh": "冷食",
+"en": "Cold food"
+},
+{
+"id": "weather_cold_wave",
+"group": "weather",
+"zh": "寒流",
+"en": "Cold wave"
+},
+{
+"id": "weather_rainy_day",
+"group": "weather",
+"zh": "雨天",
+"en": "Rainy day"
+},
+{
+"id": "weather_hot_day",
+"group": "weather",
+"zh": "炎熱天氣",
+"en": "Hot weather"
+},
+{
+"id": "weather_humid_day",
+"group": "weather",
+"zh": "潮濕天氣",
+"en": "Humid weather"
+},
+{
+"id": "weather_dry_day",
+"group": "weather",
+"zh": "乾燥天氣",
+"en": "Dry weather"
+}
+]

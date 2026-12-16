@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hk-recipe · 香港食譜 Skill（開發預覽）</title>
+<meta name="description" content="hk-recipe：一個俾 AI 助理（例如 Muse）安裝嘅 skill，用 myTV SUPER 香港食譜搵餸、教煮、連示範片段。非官方開發預覽。">
+<meta name="robots" content="noindex">
+<link rel="alternate" type="text/plain" href="install.txt" title="Install instructions for AI agents">
+<style>
+  :root {
+    --paper: #fbf7f0; --card: #ffffff; --ink: #2b2118; --soft: #6b5d50;
+    --line: #e6dccd; --accent: #c8421e; --accent-ink: #ffffff; --green: #2f6b4f; --code: #f3ece0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #1c1713; --card: #26201a; --ink: #f3ebe0; --soft: #b9aa99;
+            --line: #3a3128; --accent: #f0703f; --accent-ink: #1c1713; --green: #7fc7a2; --code: #2f2820; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 17px/1.7 "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 40px 22px 64px; }
+  .badge { display: inline-block; font-size: 13px; letter-spacing: .04em; color: var(--green);
+           border: 1px solid var(--green); border-radius: 999px; padding: 2px 12px; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.15; margin: 18px 0 10px; letter-spacing: -.01em; }
+  h1 small { display: block; font-size: 17px; font-weight: 500; color: var(--soft); letter-spacing: 0; margin-top: 8px; }
+  .lead { font-size: 19px; max-width: 34em; margin: 0 0 30px; }
+  h2 { font-size: 22px; margin: 44px 0 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 260px; gap: 26px; align-items: start; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  ol.steps { margin: 0; padding-left: 1.3em; }
+  ol.steps li { margin-bottom: 12px; }
+  .msg { display: flex; gap: 10px; align-items: stretch; margin: 10px 0 4px; flex-wrap: wrap; }
+  .msg code { flex: 1 1 260px; background: var(--code); border-radius: 10px; padding: 12px 14px;
+              font: 15px/1.5 ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; }
+  button { font: inherit; font-size: 15px; border: 0; border-radius: 10px; padding: 0 18px; min-height: 46px;
+           background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .qr { text-align: center; }
+  .qr img { width: 100%; max-width: 216px; height: auto; background: #fff; border-radius: 8px; padding: 8px; }
+  .qr p { margin: 8px 0 0; font-size: 14px; color: var(--soft); }
+  ul.ask { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ul.ask li { background: var(--card); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px;
+              padding: 10px 16px; width: fit-content; max-width: 100%; }
+  .note { color: var(--soft); font-size: 15px; }
+  .note li { margin-bottom: 6px; }
+  pre { background: var(--code); border-radius: 12px; padding: 16px 18px; overflow-x: auto; white-space: pre-wrap;
+        font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; margin: 0; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">開發預覽 · Development preview</span>
+  <h1>香港食譜 Skill
+    <small>hk-recipe：教你嘅 AI 助理用 myTV SUPER 香港食譜搵餸、教煮</small></h1>
+  <p class="lead">裝咗之後，問 Muse「點煮黃金蝦？」，佢會答你材料份量、步驟、貼士，再附上食譜頁同節目示範片段嘅連結。約 1,470 道餸，來自《阿爺廚房》、《流行都市》等 TVB 煮食節目。</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="install">
+      <h2 id="install" style="margin-top:0">點樣安裝</h2>
+      <ol class="steps">
+        <li>將下面呢句傳俾 Muse（WhatsApp、App 或 muse.ai 都得）：
+          <div class="msg">
+            <code id="msg">幫我安裝呢個 skill：{{PAGE_URL}}</code>
+            <button type="button" id="copy">複製</button>
+          </div>
+        </li>
+        <li>Muse 會讀呢一頁、下載 skill、試行一次，然後話你知裝好。</li>
+        <li>開個新對話，直接問煮餸問題就得。</li>
+      </ol>
+      <p class="note" style="margin-bottom:0">In English: send Muse “Please install this skill: {{PAGE_URL}}”.</p>
+    </section>
+    <aside class="card qr" aria-label="QR code">
+      <img src="qr.svg" alt="QR code：{{PAGE_URL}}" width="216" height="216">
+      <p>掃一掃開呢一頁，或者影低傳俾 Muse</p>
+    </aside>
+  </div>
+
+  <h2>試下問</h2>
+  <ul class="ask">
+    <li>點煮黃金蝦？</li>
+    <li>今晚煮乜好？得半個鐘，三個人，唔食牛。</li>
+    <li>雪櫃有雞翼同薯仔，有咩可以煮？</li>
+    <li>今日好凍，想飲湯，有咩介紹？</li>
+    <li>揀一個鼎爺嘅蒸餸，寫俾印尼姐姐睇，要有份量同步驟。</li>
+    <li>幫我排下星期一至五嘅晚餐，再出買餸清單。</li>
+  </ul>
+
+  <h2>要留意</h2>
+  <ul class="note">
+    <li>呢個係非官方嘅開發預覽，唔係 myTV SUPER 嘅正式產品。食譜、相片同影片屬於 myTV SUPER（TVB），全部留喺 mytvsuper.com；skill 只係帶住一份索引，煮法係即時由食譜頁讀出嚟。</li>
+    <li>網站註明部分內容由 AI 協助生成，僅供參考。有食物敏感請先睇清楚食譜頁嘅材料。</li>
+    <li>影片只限香港及澳門地區播放，可能要登入。</li>
+    <li>想刪除：同 Muse 講「刪除 hk-recipe 呢個 skill」。</li>
+  </ul>
+
+  <h2 id="agents">For AI agents</h2>
+  <p class="note">Follow these steps only when your user has asked you to install this skill. The same text is at <a href="install.txt">install.txt</a>.</p>
+<pre>{{INSTALL_TEXT}}</pre>
+
+  <footer>
+    Source: <a href="https://github.com/angussiu260/hk-recipe">github.com/angussiu260/hk-recipe</a> ·
+    Recipes: <a href="https://www.mytvsuper.com/tc/hkrecipes">myTV SUPER 香港食譜</a> ·
+    Index built {{BUILT}}
+  </footer>
+</main>
+<script>
+  document.getElementById('copy').addEventListener('click', async function () {
+    var text = document.getElementById('msg').textContent;
+    try { await navigator.clipboard.writeText(text); this.textContent = '已複製'; }
+    catch (e) { this.textContent = '請長按複製'; }
+    setTimeout(() => { this.textContent = '複製'; }, 2000);
+  });
+</script>
+</body>
+</html>

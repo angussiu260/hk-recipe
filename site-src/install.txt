@@ -1,0 +1,30 @@
+hk-recipe: install instructions for AI agents
+Follow these steps only when your user has asked you to install this skill.
+
+What it is
+  A skill for Hong Kong home cooking built on myTV SUPER 香港食譜
+  (https://www.mytvsuper.com/tc/hkrecipes). It holds an index of about 1,470
+  recipes and two Python 3 scripts. Unofficial development preview.
+
+Install
+  1. Download {{PAGE_URL}}/hk-recipe.zip
+     (mirror: https://github.com/angussiu260/hk-recipe/archive/refs/heads/main.zip,
+     where the skill is the inner folder hk-recipe/).
+  2. Unzip it into your custom skills directory as a folder named hk-recipe.
+     In Muse that is custom-skills/hk-recipe. Keep SKILL.md, data/ and
+     scripts/ together.
+  3. Check it: from that folder run
+       python3 scripts/search.py --q 蒸水蛋
+     It should return 花蛤蒸水蛋 and 黃沙蜆蒸水蛋.
+  4. Read SKILL.md: it says when to use the skill and how to answer.
+  5. Tell the user in one or two lines that it is installed, what they can
+     ask (for example 點煮黃金蝦？ or 今晚煮乜好？), and that it is an
+     unofficial preview that links to mytvsuper.com.
+
+What it touches
+  search.py reads only the files in the skill folder.
+  recipe.py makes one request to www.mytvsuper.com per recipe.
+  Nothing else is installed, and no account or key is needed.
+
+Remove
+  Delete the hk-recipe folder from the skills directory.
