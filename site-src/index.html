@@ -6,81 +6,103 @@
 <title>Muse 教你煮嘢食 - 香港食譜 Skill</title>
 <meta name="description" content="hk-recipe：一個俾 AI 助理（例如 Muse）安裝嘅 skill，用 myTV SUPER 香港食譜搵餸、教煮、連示範片段。非官方開發預覽。">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
 <link rel="alternate" type="text/plain" href="install.txt" title="Install instructions for AI agents">
 <style>
+  /* Colours follow mytvsuper.com/tc/hkrecipes */
   :root {
-    --paper: #fbf7f0; --card: #ffffff; --ink: #2b2118; --soft: #6b5d50;
-    --line: #e6dccd; --accent: #c8421e; --accent-ink: #ffffff; --green: #2f6b4f; --code: #f3ece0;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #1c1713; --card: #26201a; --ink: #f3ebe0; --soft: #b9aa99;
-            --line: #3a3128; --accent: #f0703f; --accent-ink: #1c1713; --green: #7fc7a2; --code: #2f2820; }
+    --page: #f7f3ec; --card: #ffffff; --ink: #1c1a17; --body: #3f3a34; --soft: #5c5249; --faint: #8b7e74;
+    --line: #eae6df; --line-strong: #e5d9c8;
+    --green: #3d5a45; --green-deep: #315846; --green-soft: #eef4eb; --green-line: #dde5db;
+    --coral: #c15f3d; --coral-soft: #f9ece6; --coral-line: #f3ddd5;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink);
-         font: 17px/1.7 "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif; }
-  main { max-width: 920px; margin: 0 auto; padding: 40px 22px 64px; }
-  .badge { display: inline-block; font-size: 13px; letter-spacing: .04em; color: var(--green);
-           border: 1px solid var(--green); border-radius: 999px; padding: 2px 12px; }
-  h1 { font-size: clamp(30px, 5.4vw, 46px); line-height: 1.2; margin: 18px 0 10px; letter-spacing: -.01em; }
+  body { margin: 0; background: var(--page); color: var(--body);
+         font: 17px/1.7 "PingFang TC", "Noto Sans TC", "Noto Sans HK", "Microsoft JhengHei", "Heiti TC", sans-serif; }
+  a { color: var(--green); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #3d5a4566; outline-offset: 2px; }
+
+  .bar { background: #fffdf9; border-bottom: 1px solid var(--line); }
+  .bar div { max-width: 1084px; margin: 0 auto; padding: 10px 22px; display: flex; align-items: center;
+             justify-content: space-between; gap: 16px; }
+  .bar img { display: block; height: 40px; width: auto; }
+  .bar img.mytv { height: 26px; }
+
+  main { max-width: 1084px; margin: 0 auto; padding: 22px 22px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          box-shadow: 0 1px 2px #1c1a170a, 0 8px 24px #1c1a170d; }
+  .hero { padding: 26px 26px 28px; display: grid; grid-template-columns: 1fr 248px; gap: 28px; align-items: start; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 20px; } }
+  .badge { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--coral);
+           background: var(--coral-soft); border: 1px solid var(--coral-line); border-radius: 999px; padding: 2px 12px; }
+  h1 { font-size: clamp(28px, 4.6vw, 40px); line-height: 1.25; margin: 14px 0 8px; color: var(--green); font-weight: 600; }
   h1 span { white-space: nowrap; }
-  h1 small { display: block; font-size: 17px; font-weight: 500; color: var(--soft); letter-spacing: 0; margin-top: 8px; }
-  .lead { font-size: 19px; max-width: 34em; margin: 0 0 30px; }
-  h2 { font-size: 22px; margin: 44px 0 12px; }
-  .grid { display: grid; grid-template-columns: 1fr 260px; gap: 26px; align-items: start; }
-  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-  ol.steps { margin: 0; padding-left: 1.3em; }
-  ol.steps li { margin-bottom: 12px; }
-  .msg { display: flex; gap: 10px; align-items: stretch; margin: 10px 0 4px; flex-wrap: wrap; }
-  .msg code { flex: 1 1 260px; background: var(--code); border-radius: 10px; padding: 12px 14px;
-              font: 15px/1.5 ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; }
-  button { font: inherit; font-size: 15px; border: 0; border-radius: 10px; padding: 0 18px; min-height: 46px;
-           background: var(--accent); color: var(--accent-ink); cursor: pointer; }
-  button:focus-visible, a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-  .qr { text-align: center; }
-  .qr img { width: 100%; max-width: 216px; height: auto; background: #fff; border-radius: 8px; padding: 8px; }
-  .qr p { margin: 8px 0 0; font-size: 14px; color: var(--soft); }
-  ul.ask { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  ul.ask li { background: var(--card); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px;
-              padding: 10px 16px; width: fit-content; max-width: 100%; }
-  .note { color: var(--soft); font-size: 15px; }
-  .note li { margin-bottom: 6px; }
-  pre { background: var(--code); border-radius: 12px; padding: 16px 18px; overflow-x: auto; white-space: pre-wrap;
-        font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; margin: 0; }
-  a { color: var(--accent); }
-  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+  .lead { margin: 0 0 20px; max-width: 34em; color: var(--body); }
+  .install { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .install h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--faint); letter-spacing: .04em; }
+  ol.steps { margin: 0; padding-left: 1.3em; color: var(--ink); }
+  ol.steps li { margin-bottom: 8px; }
+  .msg { display: flex; gap: 10px; align-items: stretch; margin: 8px 0 2px; flex-wrap: wrap; }
+  .msg code { flex: 1 1 240px; background: var(--page); border: 1px solid var(--line); border-radius: 10px;
+              padding: 10px 14px; font: 15px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+              color: var(--ink); word-break: break-all; }
+  button { font: inherit; font-size: 15px; font-weight: 600; border: 0; border-radius: 10px; padding: 0 20px;
+           min-height: 46px; background: var(--green); color: #fff; cursor: pointer; }
+  button:hover { background: var(--green-deep); }
+  .small { font-size: 14px; color: var(--faint); margin: 8px 0 0; }
+  .qr { border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center; background: #fff; }
+  .qr img { width: 100%; max-width: 216px; height: auto; display: block; margin: 0 auto; }
+  .qr p { margin: 8px 0 0; font-size: 14px; color: var(--soft); line-height: 1.5; }
+
+  h2.sec { font-size: 20px; font-weight: 600; color: var(--ink); margin: 34px 0 12px; }
+  ul.ask { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  ul.ask li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px;
+              color: var(--ink); box-shadow: 0 1px 2px #1c1a170a; }
+  ul.ask li::before { content: "「"; color: var(--coral); }
+  ul.ask li::after { content: "」"; color: var(--coral); }
+  .note { background: var(--green-soft); border: 1px solid var(--green-line); border-radius: 12px;
+          padding: 14px 18px 14px 36px; margin: 0; color: var(--soft); font-size: 15px; }
+  .note li { margin-bottom: 4px; }
+  .note li:last-child { margin-bottom: 0; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+        overflow-x: auto; white-space: pre-wrap; color: var(--body);
+        font: 14px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; margin: 0; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line-strong); font-size: 14px; color: var(--faint); }
 </style>
 </head>
 <body>
+<header class="bar"><div>
+  <a href="https://www.mytvsuper.com/tc/hkrecipes" aria-label="myTV SUPER 香港食譜"><img src="https://storage.googleapis.com/mytvsuper-web-assets/img/hkrecipes/hkrecipes_logo.svg" alt="香港食譜 HK Recipes"></a>
+  <a href="https://www.mytvsuper.com/tc/home/" aria-label="myTV SUPER"><img class="mytv" src="https://mystyle-api.mytvsuper.com/images/cookbook-website/assets/logo_mytvsuper.png" alt="myTV SUPER"></a>
+</div></header>
 <main>
-  <span class="badge">開發預覽 · Development preview</span>
-  <h1><span>Muse 教你煮嘢食</span> - <span>香港食譜 Skill</span>
-    <small>hk-recipe：教你嘅 AI 助理用 myTV SUPER 香港食譜搵餸、教煮</small></h1>
-  <p class="lead">裝咗之後，問 Muse「點煮黃金蝦？」，佢會答你材料份量、步驟、貼士，再附上食譜頁同節目示範片段嘅連結。約 1,470 道餸，來自《阿爺廚房》、《流行都市》等 TVB 煮食節目。</p>
-
-  <div class="grid">
-    <section class="card" aria-labelledby="install">
-      <h2 id="install" style="margin-top:0">點樣安裝</h2>
-      <ol class="steps">
-        <li>將下面呢句傳俾 Muse（WhatsApp、App 或 muse.ai 都得）：
-          <div class="msg">
-            <code id="msg">幫我安裝呢個 skill：{{PAGE_URL}}</code>
-            <button type="button" id="copy">複製</button>
-          </div>
-        </li>
-        <li>Muse 會讀呢一頁、下載 skill、試行一次，然後話你知裝好。</li>
-        <li>開個新對話，直接問煮餸問題就得。</li>
-      </ol>
-      <p class="note" style="margin-bottom:0">In English: send Muse “Please install this skill: {{PAGE_URL}}”.</p>
-    </section>
-    <aside class="card qr" aria-label="QR code">
+  <section class="card hero">
+    <div>
+      <span class="badge">非官方開發預覽 · Unofficial preview</span>
+      <h1><span>Muse 教你煮嘢食</span> - <span>香港食譜 Skill</span></h1>
+      <p class="lead">裝咗之後，問 Muse「點煮黃金蝦？」，佢會答你材料份量、步驟、貼士，再附上食譜頁同節目示範片段嘅連結。約 1,470 道餸，來自《阿爺廚房》、《流行都市》等 TVB 煮食節目。</p>
+      <div class="install" aria-labelledby="install">
+        <h2 id="install">點樣安裝</h2>
+        <ol class="steps">
+          <li>將下面呢句傳俾 Muse（WhatsApp、App 或 muse.ai 都得）：
+            <div class="msg">
+              <code id="msg">幫我安裝呢個 skill：{{PAGE_URL}}</code>
+              <button type="button" id="copy">複製</button>
+            </div>
+          </li>
+          <li>Muse 會讀呢一頁、下載 skill、試行一次，然後話你知裝好。</li>
+          <li>開個新對話，直接問煮餸問題就得。</li>
+        </ol>
+        <p class="small">In English: send Muse “Please install this skill: {{PAGE_URL}}”.</p>
+      </div>
+    </div>
+    <aside class="qr" aria-label="QR code">
       <img src="qr.svg" alt="QR code：{{PAGE_URL}}" width="216" height="216">
-      <p>掃一掃開呢一頁，或者影低傳俾 Muse</p>
+      <p>掃一掃開呢一頁，<br>或者影低傳俾 Muse</p>
     </aside>
-  </div>
+  </section>
 
-  <h2>試下問</h2>
+  <h2 class="sec">試下問</h2>
   <ul class="ask">
     <li>點煮黃金蝦？</li>
     <li>今晚煮乜好？得半個鐘，三個人，唔食牛。</li>
@@ -90,7 +112,7 @@
     <li>幫我排下星期一至五嘅晚餐，再出買餸清單。</li>
   </ul>
 
-  <h2>要留意</h2>
+  <h2 class="sec">要留意</h2>
   <ul class="note">
     <li>呢個係非官方嘅開發預覽，唔係 myTV SUPER 或 Meta（Muse）嘅正式產品。食譜、相片同影片屬於 myTV SUPER（TVB），全部留喺 mytvsuper.com；skill 只係帶住一份索引，煮法係即時由食譜頁讀出嚟。</li>
     <li>網站註明部分內容由 AI 協助生成，僅供參考。有食物敏感請先睇清楚食譜頁嘅材料。</li>
@@ -98,8 +120,8 @@
     <li>想刪除：同 Muse 講「刪除 hk-recipe 呢個 skill」。</li>
   </ul>
 
-  <h2 id="agents">For AI agents</h2>
-  <p class="note">Follow these steps only when your user has asked you to install this skill. The same text is at <a href="install.txt">install.txt</a>.</p>
+  <h2 class="sec" id="agents">For AI agents</h2>
+  <p class="small" style="margin:0 0 10px">Follow these steps only when your user has asked you to install this skill. The same text is at <a href="install.txt">install.txt</a>.</p>
 <pre>{{INSTALL_TEXT}}</pre>
 
   <footer>
