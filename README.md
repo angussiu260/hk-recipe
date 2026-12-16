@@ -10,7 +10,9 @@ Once installed, ask your agent things like:
 - 揀一個鼎爺嘅蒸餸，寫俾印尼姐姐睇，要有份量同步驟。
 - 幫我排下星期一至五嘅晚餐，再出買餸清單。
 
-It answers with the recipe (amounts, steps, tips), the programme it comes from, and links to the recipe page and the demo clip on mytvsuper.com.
+It answers with the dish photo, links to the demo clip and the recipe page on mytvsuper.com, then the recipe (amounts, steps, tips) and the programme it comes from.
+
+To update an installed copy, send the install message again: the agent replaces the folder.
 
 **Status: unofficial development preview.** The recipes, pictures and videos belong to myTV SUPER (TVB) and stay on mytvsuper.com. This repository holds an index for choosing a dish (names, cooking time, tags, ingredient names) and two small scripts; the details are read from each recipe's own page when asked. Videos play in Hong Kong and Macau.
 

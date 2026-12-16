@@ -7,6 +7,8 @@ Usage
 
 It makes one web request per recipe and reads the schema.org Recipe data that
 the page publishes, so amounts and steps are exactly what the site shows.
+"image" is the dish photo to show at the top of the answer; "video_player" and
+"url" are the two links that go under it.
 """
 import argparse
 import json
@@ -16,9 +18,11 @@ import urllib.request
 
 SITE = "https://www.mytvsuper.com"
 UTM = "?utm_source=muse-skill&utm_medium=agent"
-UA = "Mozilla/5.0 (compatible; hk-recipe-skill/0.1)"
+UA = "Mozilla/5.0 (compatible; hk-recipe-skill/0.2)"
 LD = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
 LANGS = ["tc", "sc", "en", "th", "ph", "id"]
+# the finished-dish photo is a real JPEG, which every chat app shows as a picture
+DISH_JPG = re.compile(r'https://mystyle-api\.mytvsuper\.com/images/cookbook_recipes/[^"\\\s]+?final_finished_dish[^"\\\s]*?\.jpe?g')
 
 
 def minutes(iso):
@@ -63,9 +67,15 @@ def fetch(rid, lang):
                     else:
                         steps.append(item.get("text") or "")
                 gaps = [i + 1 for i, text in enumerate(steps) if not text]
+                photo = DISH_JPG.search(html)
+                image = photo.group(0) if photo else None
+                if not image:  # fall back to the page's main picture (WebP)
+                    first = (node.get("image") or [None])[0]
+                    image = first.get("url") if isinstance(first, dict) else first
                 return {
                     "id": rid,
                     "name": node.get("name"),
+                    "image": image,
                     "language": node.get("inLanguage"),
                     "serves": node.get("recipeYield"),
                     "minutes": minutes(node.get("totalTime")),
@@ -74,8 +84,7 @@ def fetch(rid, lang):
                     "tips": tips,
                     "warning": f"no text for step(s) {gaps} on the site: open the page" if gaps else None,
                     "url": url + UTM,
-                    "video": url + UTM + "#video",
-                    "video_player": video.get("embedUrl"),
+                    "video_player": video.get("embedUrl") or (url + UTM + "#video"),
                     "clip_minutes": round((minutes_seconds(video.get("duration")) or 0) / 60, 1) or None,
                     "source_note": "myTV SUPER 香港食譜. The site says part of its content is AI-assisted and for reference only.",
                 }

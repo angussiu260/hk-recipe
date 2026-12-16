@@ -177,7 +177,6 @@ def result(row, lang, why, tags_by_id):
         "artists": row["artists"][:3],
         "tags": labels,
         "url": url + UTM,
-        "video": url + UTM + "#video",
         "why": why,
     }
     if row["conf"] is not None and row["conf"] < 0.85:
